@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeoulMate | K-Pop Магазин та Форма Зв'язку</title>
+    <meta name="description" content="SeoulMate — магазин K-Pop мерчу: альбоми, лайтстіки,
+     фотокартки та форма зворотного зв'язку.">
+    <script src="js/tailwind.js"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand-50: #f5f3ff;
+            --color-brand-100: #ede9fe;
+            --color-brand-300: #c4b5fd;
+            --color-brand-700: #6d28d9;
+            --color-brand-800: #5b21b6;
+        }
+
+        /* темна тема лише на екрані, друк завжди світлий */
+        @custom-variant dark {
+            @media screen and (prefers-color-scheme: dark) {
+                @slot;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+    <!-- Шапка -->
+    <header class="border-b border-slate-200 dark:border-slate-700">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 md:px-6">
+            <a class="flex items-center gap-2 rounded-lg text-xl font-bold text-brand-700 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:text-brand-300" href="#">
+                <img class="h-10 w-auto" src="img/logo.png" alt="Логотип магазину SeoulMate" width="40" height="40">
+                <span>SeoulMate</span>
+            </a>
+            <nav class="order-last w-full md:order-none md:w-auto print:hidden" aria-label="Головне меню">
+                <ul class="flex flex-wrap gap-x-5">
+                    <li><a class="inline-block rounded py-2 font-semibold text-brand-700 hover:underline focus-visible:outline-4 focus-visible:outline-amber-500 dark:text-brand-300" href="#hero">Головна</a></li>
+                    <li><a class="inline-block rounded py-2 font-semibold text-brand-700 hover:underline focus-visible:outline-4 focus-visible:outline-amber-500 dark:text-brand-300" href="#catalog">K-Pop Каталог</a></li>
+                    <li><a class="inline-block rounded py-2 font-semibold text-brand-700 hover:underline focus-visible:outline-4 focus-visible:outline-amber-500 dark:text-brand-300" href="#pricing">Доставка</a></li>
+                    <li><a class="inline-block rounded py-2 font-semibold text-brand-700 hover:underline focus-visible:outline-4 focus-visible:outline-amber-500 dark:text-brand-300" href="#contact">Зворотний зв'язок</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-2 print:hidden">
+                <a class="flex size-10 items-center justify-center rounded-full bg-brand-100 text-xl text-brand-800 hover:bg-brand-300 focus-visible:outline-4 focus-visible:outline-amber-500" href="#catalog" aria-label="Каталог">♡</a>
+                <a class="flex size-10 items-center justify-center rounded-full bg-brand-100 text-xl text-brand-800 hover:bg-brand-300 focus-visible:outline-4 focus-visible:outline-amber-500" href="#contact" aria-label="Зв'язок">✉&#xFE0E;</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Перший екран -->
+        <section id="hero" class="bg-brand-50 dark:bg-slate-900" aria-label="Головний екран">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:px-6 md:py-20">
+                <div class="aspect-video w-full rounded-2xl bg-linear-to-br from-brand-300 to-pink-300 md:order-last print:hidden" aria-hidden="true"></div>
+                <div>
+                    <h1 class="text-3xl font-bold md:text-4xl lg:text-5xl">SeoulMate — Твій острівець K-Pop та корейської культури</h1>
+                    <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">Знайди мерч свого біаса, офіційні лайтстіки та ексклюзивні альбоми з Seoul!</p>
+                    <a class="mt-6 inline-block rounded-lg bg-brand-700 px-5 py-3 font-semibold text-white hover:bg-brand-800 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 print:hidden" href="#catalog">Перейти до каталогу</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог -->
+        <section id="catalog" class="mx-auto max-w-6xl px-4 py-12 md:px-6">
+            <h2 class="text-2xl font-bold md:text-3xl">K-Pop Каталог</h2>
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <article class="flex flex-col rounded-xl border border-slate-200 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-slate-700">
+                    <div class="aspect-4/3 rounded-lg bg-brand-100 dark:bg-slate-800" aria-hidden="true"></div>
+                    <h3 class="mt-4 text-lg font-semibold">Альбоми</h3>
+                    <p class="mt-2 mb-4 text-slate-600 dark:text-slate-300">Альбоми улюблених гуртів із фотокартками.</p>
+                    <a class="mt-auto rounded-lg bg-brand-700 px-4 py-3 text-center font-semibold text-white hover:bg-brand-800 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 print:hidden" href="#contact">Оформити замовлення</a>
+                </article>
+                <article class="flex flex-col rounded-xl border border-slate-200 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-slate-700">
+                    <div class="aspect-4/3 rounded-lg bg-brand-100 dark:bg-slate-800" aria-hidden="true"></div>
+                    <h3 class="mt-4 text-lg font-semibold">Лайтстіки</h3>
+                    <p class="mt-2 mb-4 text-slate-600 dark:text-slate-300">Офіційні лайтстіки для концертів.</p>
+                    <a class="mt-auto rounded-lg bg-brand-700 px-4 py-3 text-center font-semibold text-white hover:bg-brand-800 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 print:hidden" href="#contact">Оформити замовлення</a>
+                </article>
+                <article class="flex flex-col rounded-xl border border-slate-200 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-slate-700">
+                    <div class="aspect-4/3 rounded-lg bg-brand-100 dark:bg-slate-800" aria-hidden="true"></div>
+                    <h3 class="mt-4 text-lg font-semibold">Фотокартки</h3>
+                    <p class="mt-2 mb-4 text-slate-600 dark:text-slate-300">Картки твого біаса для колекції.</p>
+                    <a class="mt-auto rounded-lg bg-brand-700 px-4 py-3 text-center font-semibold text-white hover:bg-brand-800 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 print:hidden" href="#contact">Оформити замовлення</a>
+                </article>
+                <article class="flex flex-col rounded-xl border border-slate-200 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-slate-700">
+                    <div class="aspect-4/3 rounded-lg bg-brand-100 dark:bg-slate-800" aria-hidden="true"></div>
+                    <h3 class="mt-4 text-lg font-semibold">Мерч</h3>
+                    <p class="mt-2 mb-4 text-slate-600 dark:text-slate-300">Речі з символікою улюбленого гурту.</p>
+                    <a class="mt-auto rounded-lg bg-brand-700 px-4 py-3 text-center font-semibold text-white hover:bg-brand-800 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 print:hidden" href="#contact">Оформити замовлення</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Доставка -->
+        <section id="pricing" class="bg-slate-50 dark:bg-slate-900">
+            <div class="mx-auto max-w-6xl px-4 py-12 md:px-6">
+                <h2 class="text-2xl font-bold md:text-3xl">Доставка</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-300">Уточнити умови та терміни доставки можна через форму зворотного зв'язку.</p>
+            </div>
+        </section>
+
+        <!-- Зворотний зв'язок -->
+        <section id="contact" class="mx-auto max-w-2xl px-4 py-12 md:px-6 print:hidden" aria-label="Секція зворотного зв'язку">
+            <h2 class="text-2xl font-bold md:text-3xl">Зв'язатися з командою SeoulMate</h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Маєте запитання щодо предзамовлення альбому чи наявності картки біаса? Напишіть нам! Поля, позначені як
+                (обов’язково), є необхідними для заповнення.</p>
+
+            <form id="contact-form" class="mt-6 space-y-5" action="/send" method="post" novalidate>
+                <p>
+                    <label class="block font-semibold" for="name">Ім’я (обов’язково):</label>
+                    <input class="mt-1 w-full rounded-lg border border-slate-500 bg-white px-4 py-3 focus-visible:outline-4 focus-visible:outline-amber-500 aria-invalid:border-red-700 dark:bg-slate-900 dark:aria-invalid:border-red-400" id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="name-error">
+                    <small class="mt-1 block text-sm text-red-700 dark:text-red-400" id="name-error"></small>
+                </p>
+                <p>
+                    <label class="block font-semibold" for="email">Електронна пошта (обов’язково):</label>
+                    <input class="mt-1 w-full rounded-lg border border-slate-500 bg-white px-4 py-3 focus-visible:outline-4 focus-visible:outline-amber-500 aria-invalid:border-red-700 dark:bg-slate-900 dark:aria-invalid:border-red-400" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+                    <small class="mt-1 block text-sm text-slate-600 dark:text-slate-300" id="email-hint">Приклад: kpopfan@example.com</small>
+                    <small class="mt-1 block text-sm text-red-700 dark:text-red-400" id="email-error"></small>
+                </p>
+                <p>
+                    <label class="block font-semibold" for="phone">Телефон (необов’язково):</label>
+                    <input class="mt-1 w-full rounded-lg border border-slate-500 bg-white px-4 py-3 focus-visible:outline-4 focus-visible:outline-amber-500 aria-invalid:border-red-700 dark:bg-slate-900 dark:aria-invalid:border-red-400" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ]{10,20}" aria-describedby="phone-hint phone-error">
+                    <small class="mt-1 block text-sm text-slate-600 dark:text-slate-300" id="phone-hint">Формат: +380 50 123 45 67</small>
+                    <small class="mt-1 block text-sm text-red-700 dark:text-red-400" id="phone-error"></small>
+                </p>
+                <fieldset class="rounded-lg border border-slate-300 p-4 dark:border-slate-700">
+                    <legend class="px-1 font-semibold">Як вам зручніше отримати відповідь щодо замовлення?</legend>
+                    <p class="flex items-center gap-3 py-1">
+                        <input class="size-6 shrink-0 accent-brand-700" id="by-email" type="radio" name="reply" value="email" checked>
+                        <label for="by-email">Електронною поштою</label>
+                    </p>
+                    <p class="flex items-center gap-3 py-1">
+                        <input class="size-6 shrink-0 accent-brand-700" id="by-phone" type="radio" name="reply" value="phone">
+                        <label for="by-phone">Телефоном / Telegram</label>
+                    </p>
+                </fieldset>
+
+                <p>
+                    <label class="block font-semibold" for="topic">Тема звернення:</label>
+                    <select class="mt-1 w-full rounded-lg border border-slate-500 bg-white px-4 py-3 focus-visible:outline-4 focus-visible:outline-amber-500 dark:bg-slate-900" id="topic" name="topic">
+                        <option value="">— Оберіть тему звернення —</option>
+                        <option value="album">Наявність альбомів та фотокарток</option>
+                        <option value="lightstick">Перевірка оригінальності лайтстіка</option>
+                        <option value="delivery">Питання щодо доставки та оплати</option>
+                        <option value="other">Інше питання</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label class="block font-semibold" for="message">Повідомлення (обов’язково):</label>
+                    <textarea class="mt-1 w-full rounded-lg border border-slate-500 bg-white px-4 py-3 focus-visible:outline-4 focus-visible:outline-amber-500 aria-invalid:border-red-700 dark:bg-slate-900 dark:aria-invalid:border-red-400" id="message" name="message" rows="5" required minlength="10" maxlength="500"
+                        aria-describedby="message-error"></textarea>
+                    <small class="mt-1 block text-sm text-red-700 dark:text-red-400" id="message-error"></small>
+                </p>
+
+                <p class="flex flex-wrap items-start gap-x-3">
+                    <input class="size-6 shrink-0 accent-brand-700" id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+                    <label class="flex-1" for="consent">Погоджуюсь на обробку персональних даних для отримання відповіді від
+                        SeoulMate</label>
+                    <small class="mt-1 block w-full text-sm text-red-700 dark:text-red-400" id="consent-error"></small>
+                </p>
+
+                <p>
+                    <button class="w-full rounded-lg bg-brand-700 px-5 py-3 font-semibold text-white hover:bg-brand-800 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:w-auto" type="submit">Надіслати повідомлення</button>
+                </p>
+
+                <p class="font-semibold" id="form-status" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Підвал -->
+    <footer class="border-t border-slate-200 dark:border-slate-700">
+        <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-6">
+            <p class="text-slate-600 dark:text-slate-400">&copy; 2026 SeoulMate Online Store. Усі права захищені.</p>
+            <div class="flex gap-3 print:hidden">
+                <a class="flex size-10 items-center justify-center rounded-full border border-brand-700 font-semibold text-brand-700 hover:bg-brand-100 focus-visible:outline-4 focus-visible:outline-amber-500 dark:border-brand-300 dark:text-brand-300 dark:hover:bg-slate-800" href="#" aria-label="Instagram">IG</a>
+                <a class="flex size-10 items-center justify-center rounded-full border border-brand-700 font-semibold text-brand-700 hover:bg-brand-100 focus-visible:outline-4 focus-visible:outline-amber-500 dark:border-brand-300 dark:text-brand-300 dark:hover:bg-slate-800" href="#" aria-label="Telegram">TG</a>
+                <a class="flex size-10 items-center justify-center rounded-full border border-brand-700 font-semibold text-brand-700 hover:bg-brand-100 focus-visible:outline-4 focus-visible:outline-amber-500 dark:border-brand-300 dark:text-brand-300 dark:hover:bg-slate-800" href="#" aria-label="TikTok">TT</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/form.js"></script>
+</body>
+
+</html>

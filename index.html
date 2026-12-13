@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeoulMate | K-Pop Магазин та Форма Зв'язку</title>
+    <meta name="description" content="SeoulMate — магазин K-Pop мерчу: альбоми, лайтстіки, 
+    фотокартки та форма зворотного зв'язку.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="#">
+            <img src="img/logo.png" alt="Логотип магазину SeoulMate" width="40" height="40">
+            <span>SeoulMate</span>
+        </a>
+        <nav aria-label="Головне меню">
+            <ul>
+                <li><a href="#hero">Головна</a></li>
+                <li><a href="#catalog">K-Pop Каталог</a></li>
+                <li><a href="#pricing">Доставка</a></li>
+                <li><a href="#contact">Зворотний зв'язок</a></li>
+            </ul>
+        </nav>
+        <div class="icons">
+            <a class="icon" href="#catalog" aria-label="Каталог">♡</a>
+            <a class="icon" href="#contact" aria-label="Зв'язок">✉</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" aria-label="Головний екран">
+            <div class="placeholder hero-img" aria-hidden="true"></div>
+            <div class="hero-text">
+                <h1>SeoulMate — Твій острівець K-Pop та корейської культури</h1>
+                <p>Знайди мерч свого біаса, офіційні лайтстіки та ексклюзивні альбоми з Seoul!</p>
+                <a class="btn hero-btn" href="#catalog">Перейти до каталогу</a>
+            </div>
+        </section>
+
+        <section id="catalog">
+            <h2>K-Pop Каталог</h2>
+            <div class="cards">
+                <article class="card">
+                    <div class="placeholder" aria-hidden="true"></div>
+                    <h3>Альбоми</h3>
+                    <a class="btn btn-primary" href="#contact">Оформити замовлення</a>
+                    <p>Альбоми улюблених гуртів із фотокартками.</p>
+                </article>
+                <article class="card">
+                    <div class="placeholder" aria-hidden="true"></div>
+                    <h3>Лайтстіки</h3>
+                    <a class="btn btn-primary" href="#contact">Оформити замовлення</a>
+                    <p>Офіційні лайтстіки для концертів.</p>
+                </article>
+                <article class="card">
+                    <div class="placeholder" aria-hidden="true"></div>
+                    <h3>Фотокартки</h3>
+                    <a class="btn btn-primary" href="#contact">Оформити замовлення</a>
+                    <p>Картки твого біаса для колекції.</p>
+                </article>
+                <article class="card">
+                    <div class="placeholder" aria-hidden="true"></div>
+                    <h3>Мерч</h3>
+                    <a class="btn btn-primary" href="#contact">Оформити замовлення</a>
+                    <p>Речі з символікою улюбленого гурту.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <h2>Доставка</h2>
+            <p>Уточнити умови та терміни доставки можна через форму зворотного зв'язку.</p>
+        </section>
+
+        <section id="contact" aria-label="Секція зворотного зв'язку">
+            <h2>Зв'язатися з командою SeoulMate</h2>
+            <p>Маєте запитання щодо предзамовлення альбому чи наявності картки біаса? Напишіть нам! Поля, позначені як
+                (обов’язково), є необхідними для заповнення.</p>
+
+            <form id="contact-form" action="/send" method="post" novalidate>
+                <p>
+                    <label for="name">Ім’я (обов’язково):</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="name-error">
+                    <small id="name-error"></small>
+                </p>
+                <p>
+                    <label for="email">Електронна пошта (обов’язково):</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+                    <small id="email-hint">Приклад: kpopfan@example.com</small>
+                    <small id="email-error"></small>
+                </p>
+                <p>
+                    <label for="phone">Телефон (необов’язково):</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?[0-9 ]{10,20}" aria-describedby="phone-hint phone-error">
+                    <small id="phone-hint">Формат: +380 50 123 45 67</small>
+                    <small id="phone-error"></small>
+                </p>
+                <fieldset>
+                    <legend>Як вам зручніше отримати відповідь щодо замовлення?</legend>
+                    <p class="choice">
+                        <input id="by-email" type="radio" name="reply" value="email" checked>
+                        <label for="by-email">Електронною поштою</label>
+                    </p>
+                    <p class="choice">
+                        <input id="by-phone" type="radio" name="reply" value="phone">
+                        <label for="by-phone">Телефоном / Telegram</label>
+                    </p>
+                </fieldset>
+
+                <p>
+                    <label for="topic">Тема звернення:</label>
+                    <select id="topic" name="topic">
+                        <option value="">— Оберіть тему звернення —</option>
+                        <option value="album">Наявність альбомів та фотокарток</option>
+                        <option value="lightstick">Перевірка оригінальності лайтстіка</option>
+                        <option value="delivery">Питання щодо доставки та оплати</option>
+                        <option value="other">Інше питання</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="message">Повідомлення (обов’язково):</label>
+                    <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500"
+                        aria-describedby="message-error"></textarea>
+                    <small id="message-error"></small>
+                </p>
+
+                <p class="choice">
+                    <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+                    <label for="consent">Погоджуюсь на обробку персональних даних для отримання відповіді від
+                        SeoulMate</label>
+                    <small id="consent-error"></small>
+                </p>
+
+                <p>
+                    <button class="btn btn-primary" type="submit">Надіслати повідомлення</button>
+                </p>
+
+                <p id="form-status" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SeoulMate Online Store. Усі права захищені.</p>
+        <div class="socials">
+            <a class="icon" href="#" aria-label="Instagram">IG</a>
+            <a class="icon" href="#" aria-label="Telegram">TG</a>
+            <a class="icon" href="#" aria-label="TikTok">TT</a>
+        </div>
+    </footer>
+
+    <script src="js/form.js"></script>
+</body>
+
+</html>
